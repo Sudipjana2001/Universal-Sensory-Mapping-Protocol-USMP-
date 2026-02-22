@@ -1,0 +1,56 @@
+{
+  "header": {
+    "packet_id": "b2c3d4e5-f6a7-4890-bcde-f01234567890",
+    "protocol_version": "USMP/1.0",
+    "timestamp": 1708300001.456,
+    "sync_clock_ns": 1234567891234567
+  },
+  "identity": {
+    "modality": "auditory",
+    "sensor_id": "mic-omni-001"
+  },
+  "uls_embedding": {
+    "coordinates": [0.05, 0.68, 0.15, 0.50, 0.50, 0.30, 0.18, 0.82, 0.28, 0.85, 0.55],
+    "covariance": [0.08, 0.06, 0.1, 0.2, 0.2, 0.2, 0.1, 0.07, 0.1, 0.09, 0.08],
+    "confidence": [0.92, 0.88, 0.6, 0.5, 0.5, 0.5, 0.85, 0.8, 0.82, 0.75, 0.8],
+    "timestamp": 1001.789
+  },
+  "signal": {
+    "raw_signal_shape": [512],
+    "feature_tensor": [0.05, 0.68, 0.15, 0.50, 0.50, 0.30, 0.18, 0.82, 0.28, 0.85, 0.55]
+  },
+  "semantic": {
+    "emotional_resonance_vector": [0.85, 0.68, 0.05],
+    "structural_density_index": 0.82,
+    "perceptual_salience_score": 0.55,
+    "entropy": 0.28,
+    "contextual_embedding": null
+  },
+  "physical": {
+    "sensor_type": "microphone_fft",
+    "sampling_rate_hz": 44100.0,
+    "precision_bits": 16,
+    "noise_floor_db": -60.0,
+    "spatial_reference_frame": "source",
+    "calibration_timestamp": 1708290000.0
+  },
+  "temporal": {
+    "window_ms": 23.22,
+    "phase": 0.0,
+    "continuity_score": 0.92
+  },
+  "encryption": {
+    "algorithm": "none",
+    "key_id": "",
+    "iv": ""
+  },
+  "compression": {
+    "codec": "none",
+    "ratio": 1.0,
+    "lossy": false
+  },
+  "integrity": {
+    "checksum_algorithm": "sha256",
+    "checksum_digest": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2"
+  }
+}

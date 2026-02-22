@@ -1,0 +1,17 @@
+[package]
+name = "usmp-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "usmp"
+path = "src/main.rs"
+
+[dependencies]
+usmp-core = { path = "../crates/usmp-core" }
+usmp-encoders = { path = "../crates/usmp-encoders" }
+usmp-decoders = { path = "../crates/usmp-decoders" }
+clap = { workspace = true }
+serde_json = { workspace = true }
+rand = { workspace = true }
+nalgebra = { workspace = true }

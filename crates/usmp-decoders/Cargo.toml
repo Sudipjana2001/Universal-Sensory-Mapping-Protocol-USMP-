@@ -1,0 +1,9 @@
+[package]
+name = "usmp-decoders"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+usmp-core = { path = "../usmp-core" }
+nalgebra = { workspace = true }
+rand = { workspace = true }

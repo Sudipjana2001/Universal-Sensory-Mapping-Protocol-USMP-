@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://usmp.protocol/schema/v1/sensory-packet",
+  "title": "USMP Sensory Packet",
+  "description": "Universal Sensory Mapping Protocol — canonical data exchange packet.",
+  "type": "object",
+  "required": ["header", "identity", "temporal"],
+  "properties": {
+    "header": {
+      "type": "object",
+      "required": ["packet_id", "protocol_version", "timestamp", "sync_clock_ns"],
+      "properties": {
+        "packet_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Unique packet identifier (UUID v4)."
+        },
+        "protocol_version": {
+          "type": "string",
+          "pattern": "^USMP/[0-9]+\\.[0-9]+$",
+          "description": "Protocol version string."
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Creation time (seconds since Unix epoch)."
+        },
+        "sync_clock_ns": {
+          "type": "integer",
+          "description": "High-resolution synchronization clock (nanoseconds, monotonic)."
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "required": ["modality", "sensor_id"],
+      "properties": {
+        "modality": {
+          "type": "string",
+          "enum": ["vision", "auditory", "haptic", "lidar", "imu", "radar", "environmental", "eeg", "bci", "unknown"],
+          "description": "Source sensory modality."
+        },
+        "sensor_id": {
+          "type": "string",
+          "description": "Unique sensor/device identifier."
+        }
+      }
+    },
+    "uls_embedding": {
+      "type": ["object", "null"],
+      "description": "Unified Latent Space projection.",
+      "properties": {
+        "coordinates": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 11,
+          "maxItems": 11,
+          "description": "11-dimensional ULS coordinate vector."
+        },
+        "covariance": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 11,
+          "maxItems": 11,
+          "description": "Diagonal covariance (per-dimension uncertainty)."
+        },
+        "confidence": {
+          "type": "array",
+          "items": { "type": "number", "minimum": 0, "maximum": 1 },
+          "minItems": 11,
+          "maxItems": 11,
+          "description": "Per-dimension confidence [0, 1]."
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Projection timestamp (monotonic)."
+        }
+      },
+      "required": ["coordinates"]
+    },
+    "signal": {
+      "type": "object",
+      "properties": {
+        "raw_signal_shape": {
+          "type": ["array", "null"],
+          "items": { "type": "integer" },
+          "description": "Shape of the original raw signal tensor."
+        },
+        "feature_tensor": {
+          "type": ["array", "null"],
+          "items": { "type": "number" },
+          "description": "Extracted feature vector."
+        }
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "description": "Emotional, structural, and perceptual metadata.",
+      "properties": {
+        "emotional_resonance_vector": {
+          "type": "array",
+          "items": { "type": "number", "minimum": -1, "maximum": 1 },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Valence, arousal, dominance (VAD model) [-1, 1]."
+        },
+        "structural_density_index": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Structural density [0, 1]."
+        },
+        "perceptual_salience_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Perceptual salience [0, 1]."
+        },
+        "entropy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Normalized Shannon entropy [0, 1]."
+        },
+        "contextual_embedding": {
+          "type": ["array", "null"],
+          "items": { "type": "number" },
+          "description": "Optional contextual embedding vector."
+        }
+      }
+    },
+    "physical": {
+      "type": "object",
+      "description": "Sensor calibration and physical context.",
+      "properties": {
+        "sensor_type": { "type": "string" },
+        "sampling_rate_hz": { "type": "number", "minimum": 0 },
+        "precision_bits": { "type": "integer", "minimum": 1 },
+        "noise_floor_db": { "type": "number" },
+        "spatial_reference_frame": {
+          "type": "string",
+          "enum": ["world", "camera", "body", "source", "local"]
+        },
+        "calibration_timestamp": { "type": "number" }
+      }
+    },
+    "temporal": {
+      "type": "object",
+      "required": ["window_ms"],
+      "properties": {
+        "window_ms": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Duration of captured temporal window (ms)."
+        },
+        "phase": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Phase offset within window [0, 1]."
+        },
+        "continuity_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Temporal continuity with previous packet [0, 1]."
+        }
+      }
+    },
+    "encryption": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": ["none", "aes-256-gcm", "chacha20-poly1305"]
+        },
+        "key_id": { "type": "string" },
+        "iv": { "type": "string" }
+      }
+    },
+    "compression": {
+      "type": "object",
+      "properties": {
+        "codec": {
+          "type": "string",
+          "enum": ["none", "zlib", "lz4", "zstd"]
+        },
+        "ratio": { "type": "number", "minimum": 0 },
+        "lossy": { "type": "boolean" }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "checksum_algorithm": {
+          "type": "string",
+          "enum": ["sha256", "sha512", "blake2b"]
+        },
+        "checksum_digest": { "type": "string" }
+      }
+    }
+  }
+}
